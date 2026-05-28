@@ -7,8 +7,7 @@ let appTarget: Target = .executableTarget(
         .product(name: "ThunderSwiftUI", package: "ios"),
     ],
     path: "Sources",
-    resources: [.process("Config.plist")],
-    infoPlist: .file(path: "Sources/Info.plist")
+    resources: [.process("Config.plist")]
 )
 
 let package = Package(
