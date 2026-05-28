@@ -104,7 +104,7 @@
 			mainGroup = DEADBEEF000000000003DEAD;
 			minimizedProjectReferenceProxies = 1;
 			packageReferences = (
-				DEADBEEF00000000000FDEAD /* XCLocalSwiftPackageReference "../../../sdks/ios" */,
+				DEADBEEF00000000000FDEAD /* XCLocalSwiftPackageReference "../.." */,
 			);
 			preferredProjectObjectVersion = 77;
 			productRefGroup = DEADBEEF000000000004DEAD /* Products */;
@@ -324,16 +324,16 @@
 /* End XCConfigurationList section */
 
 /* Begin XCLocalSwiftPackageReference section */
-		DEADBEEF00000000000FDEAD /* XCLocalSwiftPackageReference "../../../sdks/ios" */ = {
+		DEADBEEF00000000000FDEAD /* XCLocalSwiftPackageReference "../.." */ = {
 			isa = XCLocalSwiftPackageReference;
-			relativePath = ../../../sdks/ios;
+			relativePath = ../..;
 		};
 /* End XCLocalSwiftPackageReference section */
 
 /* Begin XCSwiftPackageProductDependency section */
 		DEADBEEF000000000010DEAD /* ThunderSwiftUI */ = {
 			isa = XCSwiftPackageProductDependency;
-			package = DEADBEEF00000000000FDEAD /* XCLocalSwiftPackageReference "../../../sdks/ios" */;
+			package = DEADBEEF00000000000FDEAD /* XCLocalSwiftPackageReference "../.." */;
 			productName = ThunderSwiftUI;
 		};
 /* End XCSwiftPackageProductDependency section */
