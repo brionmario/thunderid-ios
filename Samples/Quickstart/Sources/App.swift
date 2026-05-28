@@ -4,7 +4,7 @@ import ThunderSwiftUI
 @main
 struct ThunderB2CApp: App {
     private let config: ThunderIDConfig = {
-        guard let url = Bundle.module.url(forResource: "Config", withExtension: "plist"),
+        guard let url = Bundle.main.url(forResource: "Config", withExtension: "plist"),
               let dict = NSDictionary(contentsOf: url) as? [String: String] else {
             fatalError("Config.plist not found — copy Config.plist.example to Sources/Config.plist and fill in your values")
         }
