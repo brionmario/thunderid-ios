@@ -8,7 +8,7 @@ public struct SignUpButton: View {
     public init(onTap: (() -> Void)? = nil) { self.onTap = onTap }
 
     public var body: some View {
-        BaseSignUpButton(label: i18n.resolve("signUp.button"), action: { onTap?() })
+        BaseSignUpButton(label: i18n.resolve("signUp.button")) { onTap?() }
     }
 }
 

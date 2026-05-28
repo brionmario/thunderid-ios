@@ -45,7 +45,9 @@ public struct BaseUserProfile<Content: View>: View {
     @EnvironmentObject private var state: ThunderState
     public let onSaved: (() -> Void)?
     public let onError: (() -> Void)?
-    public let content: (ThunderID.UserProfile?, [String: Binding<String>], Bool, String?, @escaping () -> Void) -> Content
+    public let content: (
+        ThunderID.UserProfile?, [String: Binding<String>], Bool, String?, @escaping () -> Void
+    ) -> Content
 
     @State private var profile: ThunderID.UserProfile?
     @State private var fieldValues: [String: String] = [:]
@@ -57,7 +59,9 @@ public struct BaseUserProfile<Content: View>: View {
     public init(
         onSaved: (() -> Void)? = nil,
         onError: (() -> Void)? = nil,
-        @ViewBuilder content: @escaping (ThunderID.UserProfile?, [String: Binding<String>], Bool, String?, @escaping () -> Void) -> Content
+        @ViewBuilder content: @escaping (
+            ThunderID.UserProfile?, [String: Binding<String>], Bool, String?, @escaping () -> Void
+        ) -> Content
     ) {
         self.onSaved = onSaved
         self.onError = onError

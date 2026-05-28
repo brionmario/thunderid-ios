@@ -25,6 +25,6 @@ public struct SignedOut<Content: View, Fallback: View>: View {
 
 public extension SignedOut where Fallback == EmptyView {
     init(@ViewBuilder content: () -> Content) {
-        self.init(content: content, fallback: { EmptyView() })
+        self.init(content: content) { EmptyView() }
     }
 }

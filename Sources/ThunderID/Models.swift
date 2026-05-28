@@ -296,7 +296,8 @@ public struct FlowAction: Decodable {
     }
 }
 
-public struct FlowInput: Decodable {
+public struct FlowInput: Decodable, Identifiable {
+    public var id: String { name }
     public let name: String
     public let type: String?
     public let required: Bool?

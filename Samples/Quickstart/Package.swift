@@ -15,6 +15,7 @@ let package = Package(
     name: "Quickstart",
     platforms: [.iOS(.v16), .macOS(.v13)],
     dependencies: [
+        // .package(url: "https://github.com/brionmario/thunderid-ios", branch: "main"),
         .package(path: "../.."),
     ],
     targets: [appTarget]

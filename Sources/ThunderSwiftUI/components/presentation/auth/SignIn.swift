@@ -23,7 +23,8 @@ public struct SignIn: View {
         BaseSignIn(applicationId: applicationId, onComplete: onComplete, onError: onError) { signInState in
             VStack(alignment: .leading, spacing: 20) {
                 Text(i18n.resolve("signIn.title"))
-                    .font(.title2).bold()
+                    .font(.title2)
+                    .bold()
                     .accessibilityAddTraits(.isHeader)
                 if let error = signInState.error {
                     Text(error)
@@ -31,7 +32,8 @@ public struct SignIn: View {
                         .foregroundColor(.red)
                 }
                 VStack(spacing: 12) {
-                    ForEach(signInState.inputs, id: \.name) { input in
+                    ForEach(signInState.inputs.indices, id: \.self) { index in
+                        let input = signInState.inputs[index]
                         if input.type == "PASSWORD_INPUT" {
                             SecureField(input.name, text: signInState.binding(for: input.name))
                                 .accessibilityLabel(input.name)
@@ -123,7 +125,7 @@ public struct BaseSignIn<Content: View>: View {
     public let onError: ((String) -> Void)?
     public let content: (SignInState) -> Content
 
-    @StateObject private var signInState = SignInState(submit: { _, _, _, _ in })
+    @StateObject private var signInState = SignInState { _, _, _, _ in }
 
     public init(
         applicationId: String,
@@ -141,7 +143,11 @@ public struct BaseSignIn<Content: View>: View {
         content(signInState)
             .task {
                 signInState.submitAction = { actionId, inputs, flowId, challengeToken in
-                    Task { await submit(actionId: actionId, inputs: inputs, flowId: flowId, challengeToken: challengeToken) }
+                    Task {
+                        await submit(
+                            actionId: actionId, inputs: inputs, flowId: flowId, challengeToken: challengeToken
+                        )
+                    }
                 }
                 await initFlow()
             }
@@ -165,7 +171,9 @@ public struct BaseSignIn<Content: View>: View {
         signInState.isLoading = true
         defer { signInState.isLoading = false }
         do {
-            let payload = EmbeddedSignInPayload(flowId: flowId, actionId: actionId, inputs: inputs, challengeToken: challengeToken)
+            let payload = EmbeddedSignInPayload(
+                flowId: flowId, actionId: actionId, inputs: inputs, challengeToken: challengeToken
+            )
             let request = EmbeddedFlowRequestConfig(applicationId: applicationId, flowType: .authentication)
             let response = try await state.client.signIn(payload: payload, request: request)
             await handleResponse(response)

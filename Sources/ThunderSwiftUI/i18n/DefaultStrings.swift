@@ -21,6 +21,6 @@ public enum DefaultStrings {
         "userProfile.save": "Save",
         "userProfile.loading": "Loading profile…",
         "userProfile.saving": "Saving…",
-        "languageSwitcher.title": "Language",
+        "languageSwitcher.title": "Language"
     ]
 }

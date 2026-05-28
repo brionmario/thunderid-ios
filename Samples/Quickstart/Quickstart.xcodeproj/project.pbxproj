@@ -8,10 +8,12 @@
 
 /* Begin PBXBuildFile section */
 		DEADBEEF000000000011DEAD /* ThunderSwiftUI in Frameworks */ = {isa = PBXBuildFile; productRef = DEADBEEF000000000010DEAD /* ThunderSwiftUI */; };
+		DEADBEEF000000000012DEAD /* Config.plist in Resources */ = {isa = PBXBuildFile; fileRef = DEADBEEF000000000013DEAD /* Config.plist */; };
 /* End PBXBuildFile section */
 
 /* Begin PBXFileReference section */
 		DEADBEEF000000000002DEAD /* Quickstart.app */ = {isa = PBXFileReference; explicitFileType = wrapper.application; includeInIndex = 0; path = Quickstart.app; sourceTree = BUILT_PRODUCTS_DIR; };
+		DEADBEEF000000000013DEAD /* Config.plist */ = {isa = PBXFileReference; lastKnownFileType = text.plist.xml; path = Sources/Config.plist; sourceTree = "<group>"; };
 /* End PBXFileReference section */
 
 /* Begin PBXFileSystemSynchronizedRootGroup section */
@@ -38,6 +40,7 @@
 			isa = PBXGroup;
 			children = (
 				DEADBEEF000000000005DEAD /* Sources */,
+				DEADBEEF000000000013DEAD /* Config.plist */,
 				DEADBEEF000000000004DEAD /* Products */,
 			);
 			sourceTree = "<group>";
@@ -118,6 +121,7 @@
 			isa = PBXResourcesBuildPhase;
 			buildActionMask = 2147483647;
 			files = (
+				DEADBEEF000000000012DEAD /* Config.plist in Resources */,
 			);
 			runOnlyForDeploymentPostprocessing = 0;
 		};
